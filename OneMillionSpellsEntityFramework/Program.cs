@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using OneMillionSpellsEntityFramework;
 using OneMillionSpellsEntityFramework.Models;
 
-var context = new AppDbContext();
+//AppDbContext context = new AppDbContext(connectionString: @"Server=msn-e15\mssqlserver01;Database=OneMillionSpells;Trusted_Connection=True;MultipleActiveResultSets=true;");
 
 while(true)
 {
@@ -13,7 +13,8 @@ while(true)
 
     var spellSelector = Console.ReadLine();
 
-    var spells = context.Spells.FromSqlRaw(spellSelector).ToList();
+    //var spells = context.Spells.FromSqlRaw(spellSelector).ToList();
+    var spells = AppDbContext.Instance.Spells.FromSqlRaw(spellSelector).ToList();
 
     for (int i = 0; i < spells.Count; i++)
     {
