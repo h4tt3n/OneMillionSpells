@@ -13,12 +13,14 @@ while(true)
 
     var spellSelector = Console.ReadLine();
 
-    var spells = context.Spells
-    .FromSqlRaw(spellSelector)
-    .ToList();
+    var spells = context.Spells.FromSqlRaw(spellSelector).ToList();
 
-    foreach (var spell in spells)
+    for (int i = 0; i < spells.Count; i++)
     {
-        Console.WriteLine(spell.ToString());
+        Console.WriteLine($" ({i+1}) {spells[i]}");
     }
+
+    Console.WriteLine("Select spell to cast!");
+
+    var selectedSpell = Console.ReadLine();
 }

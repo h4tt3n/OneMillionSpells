@@ -4,10 +4,20 @@ using OneMillionSpellsEntityFramework.Models;
 
 var context = new AppDbContext();
 
-for (int i = 0; i < 100; i++)
+int[] spellRanges = { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+int[] spellCosts = { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+int[] spellStrengths = { 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 };
+
+foreach(var range in spellRanges)
 {
-    Spell spell = new Spell(100, 200, 50, "Flesh putrifier");
-    context.Spells.Add(spell);
+    foreach(var cost in spellCosts)
+    {
+        foreach(var strength in spellStrengths)
+        {
+            Spell spell = new Spell(strength, cost, range, "Flesh putrifier");
+            context.Spells.Add(spell);
+        }
+    }
 }
 
 context.SaveChanges();

@@ -9,12 +9,12 @@ namespace OneMillionSpellsEntityFramework.Models
     public class Spell
     {
         public int SpellId { get; set; }
-        public int? Strength { get; set; }
-        public int? Cost { get; set; }
-        public int? Range { get; set; }
-        public string? Name { get; set; }
+        public int Strength { get; set; }
+        public int Cost { get; set; }
+        public int Range { get; set; }
+        public string Name { get; set; }
 
-        public Spell(int? strength, int? cost, int? range, string? name)
+        public Spell(int strength, int cost, int range, string name)
         {
             Strength = strength;
             Cost = cost;
@@ -24,7 +24,7 @@ namespace OneMillionSpellsEntityFramework.Models
 
         public override string ToString()
         {
-            return Name;
+            return $"{Name}, strength: {Strength}, Range: {Range}, Cost: {Cost}";
         }
     }
 }
