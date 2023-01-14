@@ -2,9 +2,9 @@
 
 #nullable disable
 
-namespace OneMillionSpellsEntityFramework.Migrations
+namespace OneMillionSpells.Migrations
 {
-    public partial class InitialMigration : Migration
+    public partial class CreateSpellsTable : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -14,10 +14,10 @@ namespace OneMillionSpellsEntityFramework.Migrations
                 {
                     SpellId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Strength = table.Column<int>(type: "int", nullable: true),
-                    Cost = table.Column<int>(type: "int", nullable: true),
-                    Range = table.Column<int>(type: "int", nullable: true),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    Strength = table.Column<int>(type: "int", nullable: false),
+                    Cost = table.Column<int>(type: "int", nullable: false),
+                    Range = table.Column<int>(type: "int", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {

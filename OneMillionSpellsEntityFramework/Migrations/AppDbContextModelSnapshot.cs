@@ -7,7 +7,7 @@ using OneMillionSpellsEntityFramework;
 
 #nullable disable
 
-namespace OneMillionSpellsEntityFramework.Migrations
+namespace OneMillionSpells.Migrations
 {
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot

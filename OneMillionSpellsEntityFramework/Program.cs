@@ -1,11 +1,8 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
-
 using Microsoft.EntityFrameworkCore;
 using OneMillionSpellsEntityFramework;
 using OneMillionSpellsEntityFramework.Models;
-
-//AppDbContext context = new AppDbContext(connectionString: @"Server=msn-e15\mssqlserver01;Database=OneMillionSpells;Trusted_Connection=True;MultipleActiveResultSets=true;");
 
 while(true)
 {
@@ -14,7 +11,7 @@ while(true)
     var spellSelector = Console.ReadLine();
 
     //var spells = context.Spells.FromSqlRaw(spellSelector).ToList();
-    var spells = AppDbContext.Instance.Spells.FromSqlRaw(spellSelector).ToList();
+    var spells = await AppDbContext.Instance.Spells.FromSqlRaw(spellSelector).ToListAsync();
 
     for (int i = 0; i < spells.Count; i++)
     {
